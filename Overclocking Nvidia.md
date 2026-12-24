@@ -1,6 +1,6 @@
 # Guide d'overclocking des cartes graphiques Nvidia
 
-> Traduction française du guide [Nvidia Overclocking](https://github.com/LunarPSD/NvidiaOverclocking) de **LunarPSD**, publié sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : texte traduit de l'anglais, mise en forme harmonisée et quelques coquilles corrigées. Cette traduction n'est ni officielle ni approuvée par l'auteur d'origine.
+> Traduction française du guide [Nvidia Overclocking](https://github.com/LunarPSD/NvidiaOverclocking) de **LunarPSD**, publié sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : texte et deux images traduits de l'anglais, mise en forme harmonisée et quelques coquilles corrigées. Cette traduction n'est ni officielle ni approuvée par l'auteur d'origine.
 
 # Table des matières
 
@@ -38,7 +38,7 @@
 
 1. Téléchargez [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) et définissez une courbe de ventilation : Settings -> Fan -> Enable User Defined Control. Réglez-la aussi haut que possible, tant que le bruit reste supportable. Une courbe de ventilation élevée est toujours préférable pour les benchmarks, mais les mêmes réglages d'overclocking ne seront pas forcément stables avec des ventilateurs plus lents.
 
-   ![image](https://user-images.githubusercontent.com/69487009/155074841-203d5993-73db-49fe-bb48-8289d175a0ef.png)
+   <img alt="Exemple de courbe de ventilation" src="images/courbe-ventilation.png" width="361">
 
 2. Toujours dans les paramètres, allez dans User Interface -> User interface skinning properties et choisissez un skin, par exemple MSI Cyborg Afterburner : le guide sera plus facile à suivre.
 3. Téléchargez [HWiNFO](https://www.hwinfo.com/download/) et lancez-le en mode « Sensors-only » (capteurs uniquement).
@@ -163,7 +163,7 @@
 
 2. Pour tester la stabilité de la mémoire, recherchez les baisses de performances et les artefacts. Si le score baisse ou si des artefacts visuels apparaissent, réduisez la fréquence de la mémoire de 50 à 100 MHz et recommencez le test. Le benchmark recommandé pour repérer les baisses de performances (GDDR6X) est [Unigine Superposition](https://benchmark.unigine.com/superposition), car ses scores sont réguliers.
 
-   ![image](https://user-images.githubusercontent.com/69487009/155003914-986b3fbb-6f76-4f8a-b4c5-0d5351b7d2f6.png)
+   <img alt="Performances selon la fréquence de la mémoire" src="images/frequence-memoire-performances.png" width="620">
 
    1. Voici quelques exemples d'artefacts :
 
