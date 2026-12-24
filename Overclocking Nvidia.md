@@ -28,7 +28,7 @@
    2. [Comment flasher un VBIOS](#comment-flasher-un-vbios)
    3. [Dépannage du VBIOS](#dépannage-du-vbios)
 6. [Divers](#divers)
-   1. [Corriger un démarrage en boucle](#corriger-un-démarrage-en-boucle)
+   1. [Corriger un bootloop](#corriger-un-bootloop)
    2. [NVCleanstall/DDU](#nvcleanstallddu)
 7. [Trucs et astuces](#trucs-et-astuces)
 
@@ -45,7 +45,7 @@
 
    ![image](https://user-images.githubusercontent.com/69487009/155072633-1e3f814e-3350-4043-8640-b36f842d52c6.png)
 
-4. Dans MSI Afterburner, réglez les limites de puissance (power limit) et de température (temp limit) au maximum et donnez la priorité à la limite de puissance. Notez que les ordinateurs portables et certains GPU ne peuvent pas dépasser 100 %. Sur certains GPU, la limite de puissance peut être augmentée par un shunt mod ou en [flashant un VBIOS dont la limite de puissance est plus élevée](#flasher-un-vbios).
+4. Dans MSI Afterburner, réglez le power limit et le temp limit au maximum et donnez la priorité au power limit. Notez que les ordinateurs portables et certains GPU ne peuvent pas dépasser 100 %. Sur certains GPU, le power limit peut être augmenté par un shunt mod ou en [flashant un VBIOS dont le power limit est plus élevé](#flasher-un-vbios).
 
    ![image](https://user-images.githubusercontent.com/69487009/155073843-d60e666a-f3b8-4422-91a8-e331f663270b.png)
 
@@ -61,14 +61,14 @@
 
 * [HWiNFO](https://www.hwinfo.com/download/) : c'est le logiciel de surveillance le plus utilisé, car il affiche les valeurs de tous les capteurs disponibles. Il est excellent pour overclocker le CPU, la RAM et le GPU.
 * [GPU-Z](https://www.techpowerup.com/download/techpowerup-gpu-z/) : ce logiciel indique le modèle, le VBIOS et les caractéristiques matérielles de votre GPU.
-* [OCCT](https://www.ocbase.com/download) : OCCT effectue des tests de charge tout en affichant les valeurs des capteurs fournies par HWiNFO. Il peut aussi remplacer HWiNFO.
+* [OCCT](https://www.ocbase.com/download) : OCCT effectue des stress tests tout en affichant les valeurs des capteurs fournies par HWiNFO. Il peut aussi remplacer HWiNFO.
 
 ## Benchmarks
 
 ### Recommandés
 
-* L'un des meilleurs tests de charge consiste tout simplement à jouer. Malheureusement, il n'existe pas de test de charge concluant pour les GPU en dehors d'OCCT et jouer est un excellent moyen de détecter une instabilité. On parle d'instabilité en cas de plantages d'applications, de blocages, de plantages du pilote, d'écrans bleus (BSOD), de saccades importantes ou d'extinctions.
-* [Superposition](https://benchmark.unigine.com/superposition) : ce benchmark sollicite bien le GPU et la VRAM et détecte efficacement les instabilités. Utilisez Superposition pour obtenir des scores fiables et repérer les baisses de performances. Choisissez un préréglage qui remplit la VRAM au maximum *sans la dépasser.* <img align="center" src="https://i.postimg.cc/RZXxdZVC/02-superposition-vram.png">
+* L'un des meilleurs stress tests consiste tout simplement à jouer. Malheureusement, il n'existe pas de stress test concluant pour les GPU en dehors d'OCCT et jouer est un excellent moyen de détecter une instabilité. On parle d'instabilité en cas de plantages d'applications, de blocages, de plantages du pilote, d'écrans bleus (BSOD), de stuttering important ou d'extinctions.
+* [Superposition](https://benchmark.unigine.com/superposition) : ce benchmark sollicite bien le GPU et la VRAM et détecte efficacement les instabilités. Utilisez Superposition pour obtenir des scores fiables et repérer les baisses de performances. Choisissez un preset qui remplit la VRAM au maximum *sans la dépasser.* <img align="center" src="https://i.postimg.cc/RZXxdZVC/02-superposition-vram.png">
 
   ![image](https://user-images.githubusercontent.com/69487009/155036041-4eed7d4b-1103-4d88-876c-d5878cbaf70e.png)
 
@@ -76,9 +76,9 @@
 
   ![image](https://user-images.githubusercontent.com/69487009/156465473-db75ddc7-13ed-45aa-bce9-6154aeb50d88.png)
 
-* [OCCT](https://www.ocbase.com/) : c'est le meilleur test pour trouver des erreurs et solliciter le GPU. Il demande cependant des réglages minutieux et il faut du temps pour trouver le bon équilibre car le GPU atteint sa limite de puissance et se bride (power throttling) avec les réglages d'origine. Veillez aussi à ne pas éteindre votre écran, car cela fait planter certains pilotes graphiques.
+* [OCCT](https://www.ocbase.com/) : c'est le meilleur test pour trouver des erreurs et solliciter le GPU. Il demande cependant des réglages minutieux et il faut du temps pour trouver le bon équilibre car le GPU atteint son power limit et subit du power throttling avec les réglages d'origine. Veillez aussi à ne pas éteindre votre écran, car cela fait planter certains pilotes graphiques.
 
-  * V10 : allez dans l'onglet 3D Standard de la section Test. Activez la détection d'erreurs et réglez la complexité des shaders sur 8. Diminuez ensuite la limite d'utilisation du GPU (%) jusqu'à ce que le bridage par la limite de puissance soit à peine présent (5 % du temps). Cliquez alors sur Start et laissez tourner pendant une heure.
+  * V10 : allez dans l'onglet 3D Standard de la section Test. Activez la détection d'erreurs et réglez la complexité des shaders sur 8. Diminuez ensuite la limite d'utilisation du GPU (%) jusqu'à ce que le power throttling soit à peine présent (5 % du temps). Cliquez alors sur Start et laissez tourner pendant une heure.
 
     ![image](https://i.postimg.cc/3rmM6BJc/03-occt-standard.png)
 
@@ -88,7 +88,7 @@
 
 ### À éviter
 
-* Furmark : consomme beaucoup d'énergie et ne teste pas efficacement, à cause des températures élevées et du bridage par la limite de puissance.
+* Furmark : consomme beaucoup d'énergie et ne teste pas efficacement, à cause des températures élevées et du power throttling.
 * Kombustor : même problème que Furmark.
 * Heaven : ce programme de test très ancien (13 ans) sollicite peu le GPU. Il peut néanmoins être utile, car il peut tourner en boucle et en arrière-plan gratuitement. Je ne le recommande pas, sauf si vous voulez le laisser tourner longtemps en arrière-plan. Si vous décidez de l'utiliser, vos réglages devraient ressembler à ceci :
 
@@ -102,11 +102,11 @@
 
 ## Avantages de l'overclocking et de l'undervolting
 
-* L'overclocking peut apporter quelques images par seconde supplémentaires ou réduire les temps de calcul, pour une expérience légèrement meilleure. L'undervolting réduit les températures et les tensions, pour une expérience silencieuse et stable. Il est possible et courant de combiner les deux.
+* L'overclocking peut apporter quelques FPS supplémentaires ou réduire les temps de calcul, pour une expérience légèrement meilleure. L'undervolting réduit les températures et les tensions, pour une expérience silencieuse et stable. Il est possible et courant de combiner les deux.
 
 ## Overclocking ou undervolting ?
 
-* L'overclocking augmente généralement les températures pour gagner en performances. L'undervolting réduit les températures et la tension pour offrir des performances constantes. L'overclocking permet parfois d'atteindre une fréquence plus élevée que l'undervolting, mais elle ne sera pas forcément maintenue en charge. Les deux ont leur utilité : choisissez celui qui correspond le mieux à vos besoins. Pour les générations Ampere et Lovelace, l'undervolting est fortement recommandé, car ces cartes consomment beaucoup et atteignent très souvent leur limite de puissance, sauf si elles sont modifiées d'une façon ou d'une autre ou disposent d'une limite de puissance élevée.
+* L'overclocking augmente généralement les températures pour gagner en performances. L'undervolting réduit les températures et la tension pour offrir des performances constantes. L'overclocking permet parfois d'atteindre une fréquence plus élevée que l'undervolting, mais elle ne sera pas forcément maintenue en charge. Les deux ont leur utilité : choisissez celui qui correspond le mieux à vos besoins. Pour les générations Ampere et Lovelace, l'undervolting est fortement recommandé, car ces cartes consomment beaucoup et atteignent très souvent leur power limit, sauf si elles sont modifiées d'une façon ou d'une autre ou disposent d'un power limit élevé.
 
 ## Définitions des limites de performances dans HWiNFO
 
@@ -114,8 +114,8 @@
 
   | Limite de performances                    | Abréviation | Définition                                                                         |
   | :---------------------------------------- | :---------: | :--------------------------------------------------------------------------------- |
-  | Performance Limit - Power                 | Pwr         | Le GPU a atteint la limite de puissance définie par son VBIOS et s'est bridé.      |
-  | Performance Limit - Thermal               | Thrm        | Le GPU a atteint la limite de température et s'est bridé.                          |
+  | Performance Limit - Power                 | Pwr         | Le GPU a atteint le power limit défini par son VBIOS (power throttling).           |
+  | Performance Limit - Thermal               | Thrm        | Le GPU a atteint le temp limit (thermal throttling).                               |
   | Performance Limit - Reliability Voltage   | vRel        | Tension trop élevée pour les températures actuelles.                               |
   | Performance Limit - Max Operating Voltage | VOp         | Le GPU a atteint la limite de tension définie par son VBIOS.                       |
   | Performance Limit - Utilization           | Util        | Le GPU n'est pas à pleine charge.                                                  |
@@ -141,7 +141,7 @@
 
 ## Trouver la fréquence du GPU
 
-1. Ouvrez Afterburner et réglez le décalage (offset) de la fréquence du GPU (Core Clock) sur +75 comme point de départ. Cette valeur est généralement stable et 75 MHz correspond à la fois aux paliers de 12,5 MHz de Pascal et aux paliers de 15 MHz de Turing, Ampere et Lovelace.
+1. Ouvrez Afterburner et réglez l'offset de la fréquence du GPU (Core Clock) sur +75 comme point de départ. Cette valeur est généralement stable et 75 MHz correspond à la fois aux paliers de 12,5 MHz de Pascal et aux paliers de 15 MHz de Turing, Ampere et Lovelace.
 
    ![image](https://user-images.githubusercontent.com/69487009/155863420-bc3c3d17-07b9-4992-b3d6-1550352a7bbd.png)
 
@@ -149,9 +149,9 @@
 
 3. Cliquez sur ce bouton <img align="center" src="https://user-images.githubusercontent.com/69487009/155013987-f6c7f084-c4cb-4804-bc98-1786056959a7.png"> pour appliquer l'overclocking au démarrage.
 
-4. Testez l'overclocking et vérifiez qu'il est stable dans les benchmarks comme dans les jeux. Surveillez les températures avec HWiNFO et restez sous 80 °C pour le GPU et sous 95 °C pour le point chaud (hotspot). L'instabilité se manifeste par des plantages d'applications, des blocages, des plantages du pilote, des écrans bleus (BSOD), des saccades importantes et des extinctions.
+4. Testez l'overclocking et vérifiez qu'il est stable dans les benchmarks comme dans les jeux. Surveillez les températures avec HWiNFO et restez sous 80 °C pour le GPU et sous 95 °C pour le hotspot. L'instabilité se manifeste par des plantages d'applications, des blocages, des plantages du pilote, des écrans bleus (BSOD), du stuttering important et des extinctions.
 
-5. Si tout est stable, augmentez la fréquence du GPU par paliers de +15 MHz (Turing, Ampere et Lovelace) ou +12,5 MHz (Pascal), avec le curseur ou en saisissant une valeur. Si les benchmarks ou les jeux plantent, diminuez la fréquence d'autant et recommencez les tests jusqu'à obtenir un résultat stable. Les températures et les limites de puissance seront toujours des facteurs limitants. Il n'y a pas de « limite » prédéfinie à l'overclocking : vous saurez que vous l'avez atteinte lorsque des erreurs ou des plantages surviendront dans les tests de charge et les jeux. N'oubliez pas qu'un overclocking peut être stable dans un jeu et pas dans un autre.
+5. Si tout est stable, augmentez la fréquence du GPU par paliers de +15 MHz (Turing, Ampere et Lovelace) ou +12,5 MHz (Pascal), avec le curseur ou en saisissant une valeur. Si les benchmarks ou les jeux plantent, diminuez la fréquence d'autant et recommencez les tests jusqu'à obtenir un résultat stable. Les températures et le power limit seront toujours des facteurs limitants. Il n'y a pas de « limite » prédéfinie à l'overclocking : vous saurez que vous l'avez atteinte lorsque des erreurs ou des plantages surviendront dans les stress tests et les jeux. N'oubliez pas qu'un overclocking peut être stable dans un jeu et pas dans un autre.
 
 ## Trouver la fréquence de la mémoire
 
@@ -159,7 +159,7 @@
 
   ![image](https://user-images.githubusercontent.com/69487009/155074055-b1c4fab6-7f5f-4cc5-9bb6-f10a564705b5.png)
 
-1. Commencez avec un décalage de 500 MHz pour la mémoire, puis augmentez par paliers de 50 à 100 MHz. La fréquence de la mémoire peut généralement monter bien plus que celle du GPU (parfois même de plus de 1000 MHz).
+1. Commencez avec un offset de 500 MHz pour la mémoire, puis augmentez par paliers de 50 à 100 MHz. La fréquence de la mémoire peut généralement monter bien plus que celle du GPU (parfois même de plus de 1000 MHz).
 
 2. Pour tester la stabilité de la mémoire, recherchez les baisses de performances et les artefacts. Si le score baisse ou si des artefacts visuels apparaissent, réduisez la fréquence de la mémoire de 50 à 100 MHz et recommencez le test. Le benchmark recommandé pour repérer les baisses de performances (GDDR6X) est [Unigine Superposition](https://benchmark.unigine.com/superposition), car ses scores sont réguliers.
 
@@ -191,7 +191,7 @@
    6. À la moindre erreur, réduisez la fréquence de la mémoire de 50 à 100 MHz, puis **relancez le test depuis le début** : certaines erreurs déjà présentes en mémoire continuent de s'afficher tant que le test n'est pas redémarré. Si des erreurs persistent aux fréquences d'origine, le problème est probablement matériel.
    7. Une fois votre fréquence maximale trouvée, faites un test plus long pour la valider. Les erreurs rares peuvent demander 2 à 3 heures de test.
 
-* Testez l'overclocking et vérifiez qu'il est stable dans les benchmarks comme dans les jeux. Surveillez les températures avec HWiNFO et restez sous 80 °C pour le GPU et sous 95 °C pour le point chaud.
+* Testez l'overclocking et vérifiez qu'il est stable dans les benchmarks comme dans les jeux. Surveillez les températures avec HWiNFO et restez sous 80 °C pour le GPU et sous 95 °C pour le hotspot.
 * Si tout est stable, augmentez la fréquence de la mémoire de 50 à 100 MHz ; sinon, réduisez-la par paliers de 50 à 100 MHz et recommencez les tests. Répétez l'opération jusqu'à trouver votre overclocking stable maximal.
 
 # Undervolting
@@ -201,7 +201,7 @@
 
 ## Trouver une tension
 
-1. Appuyez sur CTRL + F pour ouvrir l'éditeur de courbe, aidez-vous de [ce guide vidéo](https://www.youtube.com/watch?v=LPpW9yXHvOU) et partez d'une base de 900 mV. Au-delà de cette valeur, beaucoup de cartes atteindront probablement leur limite de puissance ; la dépasser n'est utile que dans certains cas et la différence de température sera moins sensible. Vous pourrez augmenter cette valeur plus tard.
+1. Appuyez sur CTRL + F pour ouvrir l'éditeur de courbe, aidez-vous de [ce guide vidéo](https://www.youtube.com/watch?v=LPpW9yXHvOU) et partez d'une base de 900 mV. Au-delà de cette valeur, beaucoup de cartes atteindront probablement leur power limit ; dépasser 900 mV n'est utile que dans certains cas et la différence de température sera moins sensible. Vous pourrez augmenter cette valeur plus tard.
    1. Au départ, votre courbe devrait ressembler à ceci :
 
       ![image](https://user-images.githubusercontent.com/69487009/156475780-19ff599b-56da-4d43-ae22-3ac738e9bc05.png)
@@ -223,21 +223,21 @@
 
 ## Affiner la tension
 
-1. Lancez diverses applications et divers jeux, puis vérifiez dans HWiNFO, en mode « Sensors-only », si la carte est bridée par la limite de puissance, dans la section GPU Performance Limiters.
+1. Lancez diverses applications et divers jeux, puis vérifiez dans HWiNFO, en mode « Sensors-only », si la carte subit du power throttling, dans la section GPU Performance Limiters.
 
    ![image](https://user-images.githubusercontent.com/69487009/155013749-0e22d23b-4d01-4e3a-b253-374171d38ae2.png)
 
-2. Si la carte est bridée par la limite de puissance en jeu, baissez la tension de 25 mV et recommencez le test. Lorsque les températures vous conviennent et que ce bridage a disparu, vous avez trouvé la tension optimale. La valeur de 25 mV est un point de départ arbitraire : vous pouvez utiliser des paliers plus grands ou plus petits.
+2. Si la carte subit du power throttling en jeu, baissez la tension de 25 mV et recommencez le test. Lorsque les températures vous conviennent et que le power throttling a disparu, vous avez trouvé la tension optimale. La valeur de 25 mV est un point de départ arbitraire : vous pouvez utiliser des paliers plus grands ou plus petits.
 
    1. Baisser la tension de 25 mV vous fait passer de 900 mV à 875 mV et votre courbe devrait ressembler à ceci :
 
       ![image](https://user-images.githubusercontent.com/69487009/155066793-85249e79-b72a-492c-96a3-48d5e5fe5c21.png)
 
-3. Continuez à baisser la tension jusqu'à ce que les températures et le bridage vous conviennent. Une tension trop basse peut entraîner une baisse de performances, car la fréquence du GPU diminue.
+3. Continuez à baisser la tension jusqu'à ce que les températures et le power throttling vous conviennent. Une tension trop basse peut entraîner une baisse de performances, car la fréquence du GPU diminue.
 
 # Flasher un VBIOS
 
-Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qui veulent encore plus de marge. Flasher un VBIOS peut être très utile pour augmenter la limite de puissance et la marge d'overclocking. Cette opération peut cependant être risquée et annulera la garantie.
+Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qui veulent encore plus de marge. Flasher un VBIOS peut être très utile pour augmenter le power limit et la marge d'overclocking. Cette opération peut cependant être risquée et annulera la garantie.
 
 ## Informations sur les VBIOS
 
@@ -252,11 +252,11 @@ Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qu
 
   ![image](https://user-images.githubusercontent.com/69487009/155074239-f430056b-6141-4d60-8ff5-03e7350875b7.png)
 
-* Après avoir suivi les étapes ci-dessus, allez [ici](https://www.techpowerup.com/vgabios/) et cherchez un VBIOS adapté à votre carte, avec une limite de puissance plus élevée.
+* Après avoir suivi les étapes ci-dessus, allez [ici](https://www.techpowerup.com/vgabios/) et cherchez un VBIOS adapté à votre carte, avec un power limit plus élevé.
 
   ![image](https://user-images.githubusercontent.com/69487009/155030699-7616020e-ac97-4ae0-9b26-9bd0ff8a379c.png)
 
-* Il existe des VBIOS XOC avec une limite de puissance de 1000 W, mais ils sont fortement déconseillés, sauf si vous savez ce que vous faites et disposez d'un refroidissement et d'une alimentation suffisants.
+* Il existe des VBIOS XOC avec un power limit de 1000 W, mais ils sont fortement déconseillés, sauf si vous savez ce que vous faites et disposez d'un refroidissement et d'une alimentation suffisants.
 * Une fois le VBIOS trouvé, téléchargez-le, ainsi que [NVFlash](https://www.techpowerup.com/download/nvidia-nvflash/).
 * Créez un nouveau dossier, avec le nom de votre choix, dans votre dossier utilisateur. Placez-y la ROM et le contenu extrait de l'archive NVFlash. Le dossier devrait ressembler à ceci :
 
@@ -276,7 +276,7 @@ Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qu
 
 # Divers
 
-## Corriger un démarrage en boucle
+## Corriger un bootloop
 
 * Maintenez la touche Maj enfoncée et cliquez sur Redémarrer.
 * Dans l'écran « Choisir une option », allez dans Dépannage > Options avancées > Paramètres > Redémarrer (en anglais : Troubleshoot > Advanced options > Startup Settings > Restart). Enfin, appuyez sur `4` pour démarrer en mode sans échec.
@@ -314,7 +314,7 @@ Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qu
 
     ![image](https://i.postimg.cc/SR0BRXVd/07-cinebench-chart.png)
 
-  * Retirer le radiateur d'origine (deshroud) et installer des ventilateurs comme les Phanteks T30, les Noctua NF-A12x25 ou les ARCTIC P12 est aussi un excellent moyen d'améliorer les températures, car les ventilateurs d'origine sont souvent médiocres.
+  * Retirer le shroud d'origine (le cache en plastique et ses ventilateurs, sans toucher au radiateur) et installer des ventilateurs comme les Phanteks T30, les Noctua NF-A12x25 ou les ARCTIC P12 est aussi un excellent moyen d'améliorer les températures, car les ventilateurs d'origine sont souvent médiocres.
   * Une courbe de ventilation plus agressive pour le CPU, le GPU ou le boîtier peut améliorer le flux d'air et les températures. Montez aussi haut que le bruit reste supportable.
   * Retirer les filtres à poussière peut améliorer le flux d'air, car leurs trous ne sont pas alignés avec ceux du boîtier.
   * Certaines backplates de GPU isolent la chaleur au lieu de la dissiper ; les remplacer ou les retirer peut être bénéfique.
