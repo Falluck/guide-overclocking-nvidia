@@ -45,7 +45,7 @@
 
    ![image](https://user-images.githubusercontent.com/69487009/155072633-1e3f814e-3350-4043-8640-b36f842d52c6.png)
 
-4. Dans MSI Afterburner, réglez les limites de puissance (power limit) et de température (temp limit) au maximum, et donnez la priorité à la limite de puissance. Notez que les ordinateurs portables et certains GPU ne peuvent pas dépasser 100 %. Sur certains GPU, la limite de puissance peut être augmentée par un shunt mod ou en [flashant un VBIOS dont la limite de puissance est plus élevée](#flasher-un-vbios).
+4. Dans MSI Afterburner, réglez les limites de puissance (power limit) et de température (temp limit) au maximum et donnez la priorité à la limite de puissance. Notez que les ordinateurs portables et certains GPU ne peuvent pas dépasser 100 %. Sur certains GPU, la limite de puissance peut être augmentée par un shunt mod ou en [flashant un VBIOS dont la limite de puissance est plus élevée](#flasher-un-vbios).
 
    ![image](https://user-images.githubusercontent.com/69487009/155073843-d60e666a-f3b8-4422-91a8-e331f663270b.png)
 
@@ -67,7 +67,7 @@
 
 ### Recommandés
 
-* L'un des meilleurs tests de charge consiste tout simplement à jouer. Malheureusement, il n'existe pas de test de charge concluant pour les GPU en dehors d'OCCT, et jouer est un excellent moyen de détecter une instabilité. On parle d'instabilité en cas de plantages d'applications, de blocages, de plantages du pilote, d'écrans bleus (BSOD), de saccades importantes ou d'extinctions.
+* L'un des meilleurs tests de charge consiste tout simplement à jouer. Malheureusement, il n'existe pas de test de charge concluant pour les GPU en dehors d'OCCT et jouer est un excellent moyen de détecter une instabilité. On parle d'instabilité en cas de plantages d'applications, de blocages, de plantages du pilote, d'écrans bleus (BSOD), de saccades importantes ou d'extinctions.
 * [Superposition](https://benchmark.unigine.com/superposition) : ce benchmark sollicite bien le GPU et la VRAM et détecte efficacement les instabilités. Utilisez Superposition pour obtenir des scores fiables et repérer les baisses de performances. Choisissez un préréglage qui remplit la VRAM au maximum *sans la dépasser.* <img align="center" src="https://i.postimg.cc/RZXxdZVC/02-superposition-vram.png">
 
   ![image](https://user-images.githubusercontent.com/69487009/155036041-4eed7d4b-1103-4d88-876c-d5878cbaf70e.png)
@@ -76,7 +76,7 @@
 
   ![image](https://user-images.githubusercontent.com/69487009/156465473-db75ddc7-13ed-45aa-bce9-6154aeb50d88.png)
 
-* [OCCT](https://www.ocbase.com/) : c'est le meilleur test pour trouver des erreurs et solliciter le GPU. Il demande cependant des réglages minutieux, et il faut du temps pour trouver le bon équilibre, car le GPU atteint sa limite de puissance et se bride (power throttling) avec les réglages d'origine. Veillez aussi à ne pas éteindre votre écran, car cela fait planter certains pilotes graphiques.
+* [OCCT](https://www.ocbase.com/) : c'est le meilleur test pour trouver des erreurs et solliciter le GPU. Il demande cependant des réglages minutieux et il faut du temps pour trouver le bon équilibre car le GPU atteint sa limite de puissance et se bride (power throttling) avec les réglages d'origine. Veillez aussi à ne pas éteindre votre écran, car cela fait planter certains pilotes graphiques.
 
   * V10 : allez dans l'onglet 3D Standard de la section Test. Activez la détection d'erreurs et réglez la complexité des shaders sur 8. Diminuez ensuite la limite d'utilisation du GPU (%) jusqu'à ce que le bridage par la limite de puissance soit à peine présent (5 % du temps). Cliquez alors sur Start et laissez tourner pendant une heure.
 
@@ -102,7 +102,7 @@
 
 ## Avantages de l'overclocking et de l'undervolting
 
-* L'overclocking peut apporter quelques images par seconde supplémentaires ou réduire les temps de calcul, pour une expérience légèrement meilleure. L'undervolting réduit les températures et les tensions, pour une expérience silencieuse et stable. Il est possible, et courant, de combiner les deux.
+* L'overclocking peut apporter quelques images par seconde supplémentaires ou réduire les temps de calcul, pour une expérience légèrement meilleure. L'undervolting réduit les températures et les tensions, pour une expérience silencieuse et stable. Il est possible et courant de combiner les deux.
 
 ## Overclocking ou undervolting ?
 
@@ -122,9 +122,9 @@
 
 ## Idées reçues
 
-* « L'overclocking est dangereux » : sur les GPU Nvidia modernes, l'augmentation de la tension est verrouillée, sauf avec un VBIOS modifié ou une modification physique de la carte. La tension de votre carte reste donc sûre, et augmenter les fréquences ne la fera pas monter à des valeurs dangereuses.
+* « L'overclocking est dangereux » : sur les GPU Nvidia modernes, l'augmentation de la tension est verrouillée, sauf avec un VBIOS modifié ou une modification physique de la carte. La tension de votre carte reste donc sûre et augmenter les fréquences ne la fera pas monter à des valeurs dangereuses.
 * « Trop overclocker est dangereux » : on ne peut pas trop overclocker un GPU moderne doté d'un verrouillage matériel de la tension et d'un VBIOS normal. Un overclocking n'est « mauvais » que s'il est instable, ce que les tests de stabilité permettent de corriger.
-* « L'undervolting réduit les performances » : l'undervolting améliore les performances lorsque la carte est limitée par la puissance, et réduit les températures dans les autres cas (gain de 12,5 MHz (Pascal) à 15 MHz (Turing, Ampere et Lovelace) par tranche de 5 °C en moins).
+* « L'undervolting réduit les performances » : l'undervolting améliore les performances lorsque la carte est limitée par la puissance et réduit les températures dans les autres cas (gain de 12,5 MHz (Pascal) à 15 MHz (Turing, Ampere et Lovelace) par tranche de 5 °C en moins).
 * « Le réglage Core Voltage augmente la tension utilisée » : ce curseur n'a généralement pas beaucoup d'effet. Il rend la courbe tension/fréquence (V/F) plus agressive et pousse le GPU à utiliser les points de tension les plus élevés, dans les limites de sécurité de la carte, mais il ne fonctionne pas sur la plupart des cartes modernes.
   * Une méthode d'undervolting courante consiste à faire glisser le point correspondant à la tension voulue jusqu'à la fréquence souhaitée. Cette méthode [n'est pas optimale](https://www.youtube.com/watch?v=RH3FZXvBkiE), car la fréquence effective est alors inférieure à la fréquence affichée. Utilisez plutôt le curseur d'Afterburner pour modifier les fréquences.
 
@@ -141,7 +141,7 @@
 
 ## Trouver la fréquence du GPU
 
-1. Ouvrez Afterburner et réglez le décalage (offset) de la fréquence du GPU (Core Clock) sur +75 comme point de départ. Cette valeur est généralement stable, et 75 MHz correspond à la fois aux paliers de 12,5 MHz de Pascal et aux paliers de 15 MHz de Turing, Ampere et Lovelace.
+1. Ouvrez Afterburner et réglez le décalage (offset) de la fréquence du GPU (Core Clock) sur +75 comme point de départ. Cette valeur est généralement stable et 75 MHz correspond à la fois aux paliers de 12,5 MHz de Pascal et aux paliers de 15 MHz de Turing, Ampere et Lovelace.
 
    ![image](https://user-images.githubusercontent.com/69487009/155863420-bc3c3d17-07b9-4992-b3d6-1550352a7bbd.png)
 
@@ -201,7 +201,7 @@
 
 ## Trouver une tension
 
-1. Appuyez sur CTRL + F pour ouvrir l'éditeur de courbe, aidez-vous de [ce guide vidéo](https://www.youtube.com/watch?v=LPpW9yXHvOU) et partez d'une base de 900 mV. Au-delà de cette valeur, beaucoup de cartes atteindront probablement leur limite de puissance ; la dépasser n'est utile que dans certains cas, et la différence de température sera moins sensible. Vous pourrez augmenter cette valeur plus tard.
+1. Appuyez sur CTRL + F pour ouvrir l'éditeur de courbe, aidez-vous de [ce guide vidéo](https://www.youtube.com/watch?v=LPpW9yXHvOU) et partez d'une base de 900 mV. Au-delà de cette valeur, beaucoup de cartes atteindront probablement leur limite de puissance ; la dépasser n'est utile que dans certains cas et la différence de température sera moins sensible. Vous pourrez augmenter cette valeur plus tard.
    1. Au départ, votre courbe devrait ressembler à ceci :
 
       ![image](https://user-images.githubusercontent.com/69487009/156475780-19ff599b-56da-4d43-ae22-3ac738e9bc05.png)
@@ -229,7 +229,7 @@
 
 2. Si la carte est bridée par la limite de puissance en jeu, baissez la tension de 25 mV et recommencez le test. Lorsque les températures vous conviennent et que ce bridage a disparu, vous avez trouvé la tension optimale. La valeur de 25 mV est un point de départ arbitraire : vous pouvez utiliser des paliers plus grands ou plus petits.
 
-   1. Baisser la tension de 25 mV vous fait passer de 900 mV à 875 mV, et votre courbe devrait ressembler à ceci :
+   1. Baisser la tension de 25 mV vous fait passer de 900 mV à 875 mV et votre courbe devrait ressembler à ceci :
 
       ![image](https://user-images.githubusercontent.com/69487009/155066793-85249e79-b72a-492c-96a3-48d5e5fe5c21.png)
 
@@ -243,7 +243,7 @@ Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qu
 
 * Assurez-vous que la carte dont provient le nouveau VBIOS possède les mêmes connecteurs d'alimentation que la carte que vous flashez (2x 8 broches, 1x 12 broches, etc.).
 * Vérifiez que le nombre de ports HDMI et DP de la carte d'origine du nouveau VBIOS correspond à celui de la carte que vous flashez. Ce n'est pas obligatoire, mais certains ports risquent de ne pas fonctionner s'ils diffèrent.
-* Après le flash, la courbe V/F et la courbe de ventilation seront différentes : votre overclocking actuel pourra donc être instable ou plus faible que d'habitude, et les vitesses des ventilateurs pourront changer.
+* Après le flash, la courbe V/F et la courbe de ventilation seront différentes : votre overclocking actuel pourra donc être instable ou plus faible que d'habitude et les vitesses des ventilateurs pourront changer.
 * Une coupure de courant pendant le flash risque de rendre votre carte inutilisable (« brick »), comme pour le flash du BIOS d'une carte mère.
 
 ## Comment flasher un VBIOS
