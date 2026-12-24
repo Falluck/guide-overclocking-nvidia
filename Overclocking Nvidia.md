@@ -36,11 +36,11 @@
 
 ## Préparation
 
-1. Téléchargez [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) et définissez une courbe de ventilation : Settings -> Fan -> Enable User Defined Control. Réglez-la aussi haut que possible, tant que le bruit reste supportable. Une courbe de ventilation élevée est toujours préférable pour les benchmarks, mais les mêmes réglages d'overclocking ne seront pas forcément stables avec des ventilateurs plus lents.
+1. Téléchargez [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) et définissez une courbe de ventilation : Propriétés -> Ventilateur -> Activer le mode utilisateur du contrôle automatique du ventilateur. Réglez-la aussi haut que possible, tant que le bruit reste supportable. Une courbe de ventilation élevée est toujours préférable pour les benchmarks, mais les mêmes réglages d'overclocking ne seront pas forcément stables avec des ventilateurs plus lents.
 
    <img alt="Exemple de courbe de ventilation" src="images/courbe-ventilation.png" width="361">
 
-2. Toujours dans les paramètres, allez dans User Interface -> User interface skinning properties et choisissez un skin, par exemple MSI Cyborg Afterburner : le guide sera plus facile à suivre.
+2. Toujours dans les paramètres, allez dans Interface d'utilisateur -> Propriétés graphique de l'interface et choisissez un skin, par exemple MSI Cyborg Afterburner : le guide sera plus facile à suivre.
 3. Téléchargez [HWiNFO](https://www.hwinfo.com/download/) et lancez-le en mode « Sensors-only » (capteurs uniquement).
 
    ![image](https://user-images.githubusercontent.com/69487009/155072633-1e3f814e-3350-4043-8640-b36f842d52c6.png)
