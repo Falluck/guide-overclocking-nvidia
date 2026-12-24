@@ -1,6 +1,6 @@
 # Guide d'overclocking des cartes graphiques Nvidia
 
-> Traduction française du guide [Nvidia Overclocking](https://github.com/LunarPSD/NvidiaOverclocking) de **LunarPSD**, publié sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : texte et deux images traduits de l'anglais, mise en forme harmonisée et quelques coquilles corrigées. Cette traduction n'est ni officielle ni approuvée par l'auteur d'origine.
+> Traduction française du guide [Nvidia Overclocking](https://github.com/LunarPSD/NvidiaOverclocking) de **LunarPSD**, publié sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : texte et deux images traduits de l'anglais, mise en forme harmonisée, quelques coquilles corrigées et ajout d'une étape sur memtest_vulkan. Cette traduction n'est ni officielle ni approuvée par l'auteur d'origine.
 
 # Table des matières
 
@@ -170,6 +170,26 @@
       ![image](https://user-images.githubusercontent.com/69487009/156505132-831c5bbe-a475-4bc5-9065-e5230612cb8e.png)
 
       ![image](https://user-images.githubusercontent.com/69487009/156505872-97d4ee36-6799-4c36-a9b1-d5672827fcba.png)
+
+3. Vérifiez ensuite l'absence d'erreurs avec [memtest_vulkan](https://github.com/GpuZelenograd/memtest_vulkan), un outil gratuit et open source qui sollicite la VRAM et vérifie que les données relues sont correctes. Il détecte des erreurs qui ne provoquent pas forcément d'artefacts visibles ou de plantage. Il complète les benchmarks et les jeux, mais ne les remplace pas.
+
+   > ⚠️ **Attention :** un test memtest_vulkan sans erreur ne signifie pas que la fréquence est optimale. Sur les mémoires récentes, des erreurs de transmission peuvent être corrigées par retransmission : elles font alors baisser les performances sans être signalées. Comparez les débits affichés par l'outil (en GB/sec) d'une fréquence à l'autre et vérifiez votre score dans [Superposition](https://benchmark.unigine.com/superposition). Si l'un ou l'autre baisse alors que la fréquence augmente, revenez au palier précédent.
+
+   1. Téléchargez le fichier `.exe` depuis la [page des versions](https://github.com/GpuZelenograd/memtest_vulkan/releases/latest). Aucune installation ni aucun droit d'administrateur n'est nécessaire.
+   2. Fermez les jeux et les applications qui utilisent beaucoup de VRAM, puis appliquez dans Afterburner la fréquence mémoire à tester.
+   3. Double-cliquez sur le fichier `.exe`. Si plusieurs GPU sont listés, tapez le numéro de votre carte Nvidia ; sans réponse de votre part, le premier de la liste est choisi au bout de quelques secondes.
+   4. Laissez tourner le test standard pendant au moins 6 minutes, le temps que la mémoire chauffe : certaines erreurs n'apparaissent qu'à chaud. Surveillez les températures avec HWiNFO. La charge s'interrompt environ 15 secondes en cours de test : c'est normal.
+   5. Appuyez sur Ctrl + C pour arrêter le test, puis lisez le résultat :
+
+      | Message affiché                                    | Signification                                                                            |
+      | :------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+      | `Standard 5-minute test PASSed!`                   | Le test standard s'est terminé sans erreur. Un test sans limite de durée démarre ensuite. |
+      | `memtest_vulkan: no any errors, testing PASSed.`   | Aucune erreur n'a été détectée avant l'arrêt du test.                                    |
+      | `Error found.` ou `ERRORS FOUND`                   | Des erreurs ont été détectées : l'overclocking est instable.                             |
+      | `Runtime error: ERROR_DEVICE_LOST`                 | Le GPU a cessé de répondre pendant le test : considérez l'overclocking comme instable.   |
+
+   6. À la moindre erreur, réduisez la fréquence de la mémoire de 50 à 100 MHz, puis **relancez le test depuis le début** : certaines erreurs déjà présentes en mémoire continuent de s'afficher tant que le test n'est pas redémarré. Si des erreurs persistent aux fréquences d'origine, le problème est probablement matériel.
+   7. Une fois votre fréquence maximale trouvée, faites un test plus long pour la valider. Les erreurs rares peuvent demander 2 à 3 heures de test.
 
 * Testez l'overclocking et vérifiez qu'il est stable dans les benchmarks comme dans les jeux. Surveillez les températures avec HWiNFO et restez sous 80 °C pour le GPU et sous 95 °C pour le point chaud.
 * Si tout est stable, augmentez la fréquence de la mémoire de 50 à 100 MHz ; sinon, réduisez-la par paliers de 50 à 100 MHz et recommencez les tests. Répétez l'opération jusqu'à trouver votre overclocking stable maximal.
