@@ -314,8 +314,8 @@ Cette section s'adresse à ceux qui ont déjà testé leur overclocking, mais qu
 
     ![image](https://i.postimg.cc/SR0BRXVd/07-cinebench-chart.png)
 
-  * Retirer le carénage d'origine (deshroud) et installer des ventilateurs comme les Phanteks T30, les Noctua NF-A12x25 ou les ARCTIC P12 est aussi un excellent moyen d'améliorer les températures, car les ventilateurs d'origine sont souvent médiocres.
+  * Retirer le radiateur d'origine (deshroud) et installer des ventilateurs comme les Phanteks T30, les Noctua NF-A12x25 ou les ARCTIC P12 est aussi un excellent moyen d'améliorer les températures, car les ventilateurs d'origine sont souvent médiocres.
   * Une courbe de ventilation plus agressive pour le CPU, le GPU ou le boîtier peut améliorer le flux d'air et les températures. Montez aussi haut que le bruit reste supportable.
   * Retirer les filtres à poussière peut améliorer le flux d'air, car leurs trous ne sont pas alignés avec ceux du boîtier.
-  * Certaines plaques arrière (backplates) de GPU isolent la chaleur au lieu de la dissiper ; les remplacer ou les retirer peut être bénéfique.
+  * Certaines backplates de GPU isolent la chaleur au lieu de la dissiper ; les remplacer ou les retirer peut être bénéfique.
   * Un support de ventilateurs PCI, avec des ventilateurs soufflant directement sous le GPU, peut améliorer le flux d'air.
